@@ -1,17 +1,28 @@
 import { NestFactory } from '@nestjs/core';
+import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // Enable CORS
+  // 1. Set the Prefix (From your old work - Matches your Call Flow Diagram!)
+  app.setGlobalPrefix('api/v1');
+
+  // 2. Setup DTO Validation (From your old work - Triggers the 400 Bad Request)
+  app.useGlobalPipes(new ValidationPipe({
+    whitelist: true, 
+    forbidNonWhitelisted: false, 
+    transform: true, 
+  }));
+
+  // 3. Enable CORS for your Next.js frontend (From your old work)
   app.enableCors();
 
-  // Global prefix for all routes
-  app.setGlobalPrefix('api');
-
-  const port = process.env.PORT || 3000;
+  // 4. Start the server
+  // Added process.env.PORT so Docker/CICD can override if needed, 
+  // but safely defaults to your 3001 for local testing.
+  const port = process.env.PORT || 3001;
   await app.listen(port);
-  console.log(`🚀 Application is running on: http://localhost:${port}/api`);
+  console.log(`🚀 Server running on http://localhost:${port}/api/v1`);
 }
-void bootstrap();
+bootstrap();
