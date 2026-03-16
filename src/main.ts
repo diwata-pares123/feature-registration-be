@@ -9,17 +9,19 @@ async function bootstrap() {
   app.setGlobalPrefix('api/v1');
 
   // 2. Setup DTO Validation (From your old work - Triggers the 400 Bad Request)
-  app.useGlobalPipes(new ValidationPipe({
-    whitelist: true, 
-    forbidNonWhitelisted: false, 
-    transform: true, 
-  }));
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      forbidNonWhitelisted: false,
+      transform: true,
+    }),
+  );
 
   // 3. Enable CORS for your Next.js frontend (From your old work)
   app.enableCors();
 
   // 4. Start the server
-  // Added process.env.PORT so Docker/CICD can override if needed, 
+  // Added process.env.PORT so Docker/CICD can override if needed,
   // but safely defaults to your 3001 for local testing.
   const port = process.env.PORT || 3001;
   await app.listen(port);

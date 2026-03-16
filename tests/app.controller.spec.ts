@@ -16,9 +16,7 @@ describe('AppController', () => {
 
   describe('root', () => {
     it('should return hello message', () => {
-      expect(appController.getHello()).toBe(
-        'Hello from Template Backend API!',
-      );
+      expect(appController.getHello()).toBe('Hello from Template Backend API!');
     });
   });
 });

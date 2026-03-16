@@ -1,19 +1,24 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config'; // 1. Add this import
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { HealthModule } from './health/health.module';
 import { SupabaseModule } from './supabase/supabase.module';
 
 // --- YOUR MIGRATED WORK ---
-import { UsersModule } from './users/users.module'; 
+import { UsersModule } from './users/users.module';
 
 @Module({
   imports: [
-    HealthModule,      // Template's required CI/CD check
-    SupabaseModule,    // Template's Supabase wrapper
-    UsersModule,       // YOUR feature! Connected exactly as before.
+    // 2. Add ConfigModule here as the VERY FIRST import
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+    HealthModule,
+    SupabaseModule,
+    UsersModule,
   ],
-  controllers: [AppController], // Kept for template compatibility
-  providers: [AppService],      // Kept for template compatibility
+  controllers: [AppController],
+  providers: [AppService],
 })
 export class AppModule {}

@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "module": "commonjs",
+    "moduleResolution": "node", /* Added: Helps CommonJS find the Prisma folder */
     "declaration": true,
     "removeComments": true,
     "emitDecoratorMetadata": true,
@@ -13,15 +14,16 @@
     "incremental": true,
     "skipLibCheck": true,
     "strictNullChecks": true,
-    "noImplicitAny": true,
-    "strictBindCallApply": true,
+    /* Changed to false to match your old repo's flexibility */
+    "noImplicitAny": false,
+    "strictBindCallApply": false,
     "forceConsistentCasingInFileNames": true,
-    "noFallthroughCasesInSwitch": true,
+    "noFallthroughCasesInSwitch": false,
     "paths": {
-      "@/*": ["src/*"],
-      "@prisma/client": ["node_modules/.prisma/client/index.d.ts"]
+      "@/*": ["src/*"]
     },
-    "types": ["jest", "node"]
+    /* Removed "types": ["jest", "node"] to allow Prisma and Multer to be found automatically */
+    "esModuleInterop": true /* Added: Essential for importing Prisma/Express correctly in CommonJS */
   },
   "include": ["src/**/*", "tests/**/*"],
   "exclude": ["node_modules", "dist"]

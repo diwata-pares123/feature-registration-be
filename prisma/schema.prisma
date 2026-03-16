@@ -1,33 +1,42 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+  binaryTargets   = ["native", "debian-openssl-3.0.x"]
+}
+
 datasource db {
   provider  = "postgresql"
   url       = env("DATABASE_URL")
   directUrl = env("DIRECT_URL")
 }
 
-generator client {
-  provider = "prisma-client-js"
-}
-
 model UserProfile {
-  user_id           String   @id @default(uuid())
-  full_name         String
-  email     String   @unique
-  phone_number      String   @unique
-  role              String
-  is_verified       Boolean  @default(false)
-  terms_accepted_at DateTime
-  created_at        DateTime @default(now())
-  
-  // DRIVER FIELDS
+  user_id                  String   @id @default(uuid())
+  full_name                String
+  email                    String   @unique
+  phone_number             String   @unique
+  role                     String
+  is_verified              Boolean  @default(false)
+  terms_accepted_at        DateTime
+  created_at               DateTime @default(now())
   driver_license_front_url String?
   driver_license_back_url  String?
   vehicle_orcr_url         String?
   selfie_url               String?
-
-  // OPERATOR FIELDS
   dti_url                  String?
   mayors_permit_url        String?
   proof_of_address_url     String?
+  is_online                Boolean  @default(false)
+  geofence_active          Boolean  @default(false)
 
   @@map("USER_FACT_TABLE")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model spatial_ref_sys {
+  srid      Int     @id
+  auth_name String? @db.VarChar(256)
+  auth_srid Int?
+  srtext    String? @db.VarChar(2048)
+  proj4text String? @db.VarChar(2048)
 }
