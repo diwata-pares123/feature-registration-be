@@ -106,6 +106,13 @@ export class UsersService implements OnModuleInit {
         update: {
           full_name: dto.full_name,
           phone_number: dto.phone_number,
+           driver_license_front_url: dto.driver_license_front_url,
+          driver_license_back_url: dto.driver_license_back_url,
+          vehicle_orcr_url: dto.vehicle_orcr_url,
+          selfie_url: dto.selfie_url,
+          dti_url: dto.dti_url,
+          mayors_permit_url: dto.mayors_permit_url,
+          proof_of_address_url: dto.proof_of_address_url,
         },
         create: {
           user_id: userId,
@@ -115,13 +122,7 @@ export class UsersService implements OnModuleInit {
           role: dto.role,
           is_verified: false,
           terms_accepted_at: safeTermsDate,
-          driver_license_front_url: dto.driver_license_front_url,
-          driver_license_back_url: dto.driver_license_back_url,
-          vehicle_orcr_url: dto.vehicle_orcr_url,
-          selfie_url: dto.selfie_url,
-          dti_url: dto.dti_url,
-          mayors_permit_url: dto.mayors_permit_url,
-          proof_of_address_url: dto.proof_of_address_url,
+         
         },
       });
 
