@@ -61,9 +61,11 @@ export class UsersController {
     dto.role = body.role as UserRole;
     dto.terms_accepted_at = body.terms_accepted_at;
 
-    dto.address_line_1 = body.address_line_1;
+    // 🆕 Updated Address mapping
+    dto.street_address = body.street_address;
     dto.city = body.city;
     dto.province = body.province;
+    
     dto.postal_code = body.postal_code;
     dto.date_of_birth = body.date_of_birth;
     dto.gender = body.gender;

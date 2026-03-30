@@ -11,8 +11,8 @@ import { Pool } from 'pg';
 
 @Injectable()
 export class UsersService implements OnModuleInit {
-  private prisma: PrismaClient;
-  private supabase;
+  private readonly prisma: PrismaClient;
+  private readonly supabase;
 
   constructor() {
     const supabaseUrl = 'https://rregfrhtlmfktliijzpd.supabase.co';
@@ -99,14 +99,19 @@ export class UsersService implements OnModuleInit {
       const termsDate = dto.terms_accepted_at
         ? new Date(dto.terms_accepted_at)
         : new Date();
-      const safeTermsDate = isNaN(termsDate.getTime()) ? new Date() : termsDate;
-
+      const safeTermsDate = Number.isNaN(termsDate.getTime()) ? new Date() : termsDate;
       const profile = await this.prisma.userProfile.upsert({
         where: { user_id: userId },
         update: {
           full_name: dto.full_name,
           phone_number: dto.phone_number,
-           driver_license_front_url: dto.driver_license_front_url,
+          
+          // 🆕 Added Address Fields for Update
+          street_address: dto.street_address,
+          city: dto.city,
+          province: dto.province,
+
+          driver_license_front_url: dto.driver_license_front_url,
           driver_license_back_url: dto.driver_license_back_url,
           vehicle_orcr_url: dto.vehicle_orcr_url,
           selfie_url: dto.selfie_url,
@@ -122,7 +127,11 @@ export class UsersService implements OnModuleInit {
           role: dto.role,
           is_verified: false,
           terms_accepted_at: safeTermsDate,
-         
+          
+          // 🆕 Added Address Fields for Create
+          street_address: dto.street_address,
+          city: dto.city,
+          province: dto.province,
         },
       });
 

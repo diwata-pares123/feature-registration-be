@@ -19,6 +19,12 @@ model UserProfile {
   is_verified              Boolean  @default(false)
   terms_accepted_at        DateTime
   created_at               DateTime @default(now())
+  
+  // 🆕 NEW ADDRESS FIELDS
+  street_address           String?
+  city                     String?
+  province                 String?
+  
   driver_license_front_url String?
   driver_license_back_url  String?
   vehicle_orcr_url         String?

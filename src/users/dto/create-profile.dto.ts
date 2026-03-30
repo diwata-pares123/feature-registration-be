@@ -49,17 +49,21 @@ export class CreateProfileDto {
   // 8 EXTRA SCALABILITY FIELDS (snake_case)
   // ==========================================
 
-  @IsOptional()
-  @IsString()
-  address_line_1?: string;
+ // ==========================================
+  // REQUIRED ADDRESS FIELDS
+  // ==========================================
 
-  @IsOptional()
+  @IsNotEmpty({ message: 'street_address is required' })
   @IsString()
-  city?: string;
+  street_address: string;
 
-  @IsOptional()
+  @IsNotEmpty({ message: 'city is required' })
   @IsString()
-  province?: string;
+  city: string;
+
+  @IsNotEmpty({ message: 'province is required' })
+  @IsString()
+  province: string;
 
   @IsOptional()
   @Matches(/^\d{4}$/, { message: 'postal_code must be a 4-digit number' }) // PH Zip Code format
@@ -104,7 +108,7 @@ export class CreateProfileDto {
   selfie_url?: string;
 
   // ==========================================
-  // OPERATOR SPECIFIC FIELDS (ADD THESE!)
+  // OPERATOR SPECIFIC FIELDS 
   // ==========================================
 
   @IsOptional()
